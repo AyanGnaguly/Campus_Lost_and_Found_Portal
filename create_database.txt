@@ -1,0 +1,35 @@
+
+CREATE TABLE admin (
+    id       INT AUTO_INCREMENT PRIMARY KEY,
+    Name     VARCHAR(100) NOT NULL,
+    Email    VARCHAR(150) NOT NULL UNIQUE,
+    Password VARCHAR(255) NOT NULL
+);
+
+
+CREATE TABLE reg (
+    id               INT AUTO_INCREMENT PRIMARY KEY,
+    name             VARCHAR(100) NOT NULL,
+    email            VARCHAR(150) NOT NULL UNIQUE,
+    password         VARCHAR(255) NOT NULL,
+    created_at       TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+
+CREATE TABLE items (
+    id             INT AUTO_INCREMENT PRIMARY KEY,
+    user_email     VARCHAR(150) DEFAULT NULL,
+    type           ENUM('lost','found') NOT NULL,
+    item_name      VARCHAR(150) NOT NULL,
+    category       VARCHAR(100) NOT NULL,
+    description    TEXT NOT NULL,
+    location       VARCHAR(150) NOT NULL,
+    date_reported  DATE NOT NULL,
+    reporter_name  VARCHAR(100) NOT NULL,
+    contact_info   VARCHAR(150) NOT NULL,
+    image          VARCHAR(255) DEFAULT NULL,
+    status         VARCHAR(20) NOT NULL DEFAULT 'pending',
+    created_at     TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_items_reg FOREIGN KEY (user_email) REFERENCES reg(email)
+);
+
